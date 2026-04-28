@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧菜单 -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item active">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- 右侧内容 -->
+        <div class="main-content">
+            <header class="header">
+                <h1>行业数据资产备案管理</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <!-- 统计卡片 -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value">1,234</div>
+                        <div class="stat-label">数据资产总数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏭</div>
+                    <div class="stat-info">
+                        <div class="stat-value">56</div>
+                        <div class="stat-label">工业企业数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📡</div>
+                    <div class="stat-info">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">通信企业数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">风险资产数</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索和操作区域 -->
+            <div class="action-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索资产名称、企业名称、ID..." onkeyup="searchData()">
+                    <button class="btn-search" onclick="searchData()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        搜索
+                    </button>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="showModal('add')">新增资产</button>
+                    <button class="btn-secondary" onclick="exportData()">导出</button>
+                </div>
+            </div>
+
+            <!-- 数据表格 -->
+            <div class="table-container">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll()"></th>
+                            <th>资产ID</th>
+                            <th>资产名称</th>
+                            <th>企业名称</th>
+                            <th>资产类型</th>
+                            <th>所属地区</th>
+                            <th>状态</th>
+                            <th>更新时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- 数据行 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <button class="page-btn" id="prevBtn" onclick="changePage('prev')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="page-numbers" id="pageNumbers">
+                    <!-- 页码按钮将动态生成 -->
+                </div>
+                <div class="page-info">
+                    <span id="pageRange">显示 1-5 条</span>，共 <span id="totalPagesDisplay">1</span> 条
+                    <span class="page-jumper">
+                        跳至
+                        <input type="number" id="jumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToPage()">
+                        <span>页</span>
+                    </span>
+                </div>
+                <button class="page-btn" id="nextBtn" onclick="changePage('next')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知容器 -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- 新增/编辑模态框 -->
+    <div class="modal" id="assetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">新增数据资产</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="assetForm">
+                    <div class="form-group">
+                        <label>资产名称 *</label>
+                        <input type="text" id="assetName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>企业名称 *</label>
+                        <input type="text" id="enterpriseName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>资产类型 *</label>
+                        <select id="assetType" required>
+                            <option value="">请选择</option>
+                            <option value="工业数据">工业数据</option>
+                            <option value="通信数据">通信数据</option>
+                            <option value="用户数据">用户数据</option>
+                            <option value="业务数据">业务数据</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>所属地区 *</label>
+                        <select id="region" required>
+                            <option value="">请选择</option>
+                            <option value="北京">北京</option>
+                            <option value="上海">上海</option>
+                            <option value="广东">广东</option>
+                            <option value="浙江">浙江</option>
+                            <option value="江苏">江苏</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="status">
+                            <option value="正常">正常</option>
+                            <option value="风险">风险</option>
+                            <option value="已销毁">已销毁</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea id="description" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">取消</button>
+                <button class="btn-primary" onclick="saveAsset()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

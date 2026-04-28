@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>监管决策 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item active">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>监管决策</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">🔍</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalScanned">0</div>
+                        <div class="stat-label">已扫描文件</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="sensitiveCount">0</div>
+                        <div class="stat-label">发现敏感文件</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="highRiskCount">0</div>
+                        <div class="stat-label">高风险文件</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="processedCount">0</div>
+                        <div class="stat-label">已处理</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-tabs">
+                <button class="tab-btn active" onclick="switchDecisionTab('sensitive')">敏感文件检测</button>
+                <button class="tab-btn" onclick="switchDecisionTab('enterprise')">企业身份识别</button>
+            </div>
+
+            <div id="sensitiveTab" class="tab-content active">
+            <div class="action-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索文件名、路径..." onkeyup="searchSensitiveFile()">
+                    <button class="btn-search" onclick="searchSensitiveFile()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        搜索
+                    </button>
+                </div>
+                <div class="filter-box">
+                    <select id="levelFilter" onchange="filterSensitiveFile()">
+                        <option value="">全部风险等级</option>
+                        <option value="高风险">高风险</option>
+                        <option value="中风险">中风险</option>
+                        <option value="低风险">低风险</option>
+                    </select>
+                    <select id="fileTypeFilter" onchange="filterSensitiveFile()">
+                        <option value="">全部文件类型</option>
+                        <option value="doc">文档</option>
+                        <option value="image">图片</option>
+                        <option value="archive">压缩包</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="showScanModal()">创建扫描任务</button>
+                    <button class="btn-secondary" onclick="exportSensitiveFile()">导出报告</button>
+                </div>
+            </div>
+
+            <div class="scan-mode-cards">
+                <div class="mode-card active">
+                    <div class="mode-icon">💾</div>
+                    <h3>全盘扫描</h3>
+                    <p>对硬盘文件进行全面扫描，检测所有敏感内容</p>
+                    <div class="mode-status">当前模式</div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-icon">⚡</div>
+                    <h3>快速扫描</h3>
+                    <p>对外接存储设备快速扫描，避免漏报</p>
+                    <div class="mode-status">移动存储设备</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="sensitiveFileTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllSensitive" onclick="toggleSelectAllSensitive()"></th>
+                            <th>文件名</th>
+                            <th>文件路径</th>
+                            <th>文件类型</th>
+                            <th>文件大小</th>
+                            <th>检测类型</th>
+                            <th>风险等级</th>
+                            <th>发现时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensitiveTableBody">
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox" data-id="SEN001"></td>
+                            <td>客户信息表.xlsx</td>
+                            <td>D:/工作文档/客户资料/</td>
+                            <td><span class="file-type-badge doc">Excel</span></td>
+                            <td>2.5 MB</td>
+                            <td>关键字匹配</td>
+                            <td><span class="level-badge level-high">高危</span></td>
+                            <td>2024-03-20 14:30:00</td>
+                            <td>
+                                <button class="btn-sm btn-view" onclick="viewSensitiveDetail('SEN001')">查看</button>
+                                <button class="btn-sm btn-delete" onclick="processSensitiveFile('SEN001')">处理</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox" data-id="SEN002"></td>
+                            <td>身份证复印件.jpg</td>
+                            <td>D:/扫描文档/</td>
+                            <td><span class="file-type-badge image">图片</span></td>
+                            <td>1.2 MB</td>
+                            <td>图像识别</td>
+                            <td><span class="level-badge level-high">高危</span></td>
+                            <td>2024-03-20 14:25:00</td>
+                            <td>
+                                <button class="btn-sm btn-view" onclick="viewSensitiveDetail('SEN002')">查看</button>
+                                <button class="btn-sm btn-delete" onclick="processSensitiveFile('SEN002')">处理</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox" data-id="SEN003"></td>
+                            <td>项目计划书.docx</td>
+                            <td>E:/项目文档/</td>
+                            <td><span class="file-type-badge doc">Word</span></td>
+                            <td>856 KB</td>
+                            <td>敏感词检测</td>
+                            <td><span class="level-badge level-medium">中危</span></td>
+                            <td>2024-03-20 14:20:00</td>
+                            <td>
+                                <button class="btn-sm btn-view" onclick="viewSensitiveDetail('SEN003')">查看</button>
+                                <button class="btn-sm btn-delete" onclick="processSensitiveFile('SEN003')">处理</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox" data-id="SEN004"></td>
+                            <td>备份数据.zip</td>
+                            <td>D:/备份/</td>
+                            <td><span class="file-type-badge archive">压缩包</span></td>
+                            <td>156 MB</td>
+                            <td>压缩文件扫描</td>
+                            <td><span class="level-badge level-high">高危</span></td>
+                            <td>2024-03-20 14:15:00</td>
+                            <td>
+                                <button class="btn-sm btn-view" onclick="viewSensitiveDetail('SEN004')">查看</button>
+                                <button class="btn-sm btn-delete" onclick="processSensitiveFile('SEN004')">处理</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox" data-id="SEN005"></td>
+                            <td>内部通讯录.txt</td>
+                            <td>D:/工作文档/</td>
+                            <td><span class="file-type-badge other">文本</span></td>
+                            <td>45 KB</td>
+                            <td>正则表达式</td>
+                            <td><span class="level-badge level-medium">中危</span></td>
+                            <td>2024-03-20 14:10:00</td>
+                            <td>
+                                <button class="btn-sm btn-view" onclick="viewSensitiveDetail('SEN005')">查看</button>
+                                <button class="btn-sm btn-delete" onclick="processSensitiveFile('SEN005')">处理</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevBtn" onclick="changeSensitivePage('prev')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="page-numbers" id="pageNumbers"></div>
+                <div class="page-info">
+                    <span id="pageRange">显示 1-5 条</span>，共 <span id="totalPagesDisplay">0</span> 条
+                    <span class="page-jumper">
+                        跳至
+                        <input type="number" id="jumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToPage()">
+                        <span>页</span>
+                    </span>
+                </div>
+                <button class="page-btn" id="nextBtn" onclick="changeSensitivePage('next')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            </div>
+
+            <div id="enterpriseTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏢</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statEnterprises">-</div>
+                            <div class="stat-label">已识别企业</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statTotalRecords">-</div>
+                            <div class="stat-label">识别记录总数</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📧</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statEmailCount">-</div>
+                            <div class="stat-label">邮箱识别数</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🖥️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statIpCount">-</div>
+                            <div class="stat-label">IP识别数</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="identity-tabs">
+                    <button class="tab-btn active" onclick="switchIdentityTab('sender')">发送者识别</button>
+                    <button class="tab-btn" onclick="switchIdentityTab('receiver')">接收者识别</button>
+                    <button class="tab-btn" onclick="switchIdentityTab('rules')">识别规则配置</button>
+                    <button class="tab-btn" onclick="switchIdentityTab('records')">识别记录</button>
+                </div>
+
+                <div id="senderTab" class="sub-tab-content active">
+                    <div class="identity-methods">
+                        <h3>发送者识别方法</h3>
+                        <div class="method-grid">
+                            <div class="method-card">
+                                <div class="method-icon">📍</div>
+                                <h4>IP地址识别</h4>
+                                <p>根据源IP地址识别发送者身份</p>
+                                <div class="method-status">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">已启用</span>
+                                </div>
+                            </div>
+                            <div class="method-card">
+                                <div class="method-icon">📧</div>
+                                <h4>电子邮件地址识别</h4>
+                                <p>根据发件人邮箱地址识别</p>
+                                <div class="method-status">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">已启用</span>
+                                </div>
+                            </div>
+                            <div class="method-card">
+                                <div class="method-icon">🏷️</div>
+                                <h4>名称识别</h4>
+                                <p>根据企业名称、机器名、登录名识别</p>
+                                <div class="method-status">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">已启用</span>
+                                </div>
+                            </div>
+                            <div class="method-card">
+                                <div class="method-icon">🔗</div>
+                                <h4>URL识别</h4>
+                                <p>根据访问URL识别发送者</p>
+                                <div class="method-status">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">已启用</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <input type="text" id="senderSearch" placeholder="搜索IP、邮箱、企业名称..." onkeyup="searchSender()">
+                            <button class="btn-search" onclick="searchSender()">搜索</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="showSenderModal('add')">添加识别规则</button>
+                            <button class="btn-secondary" onclick="exportSender()">导出记录</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllSender" onclick="toggleSelectAll('sender')"></th>
+                                    <th>识别类型</th>
+                                    <th>识别标识</th>
+                                    <th>关联企业</th>
+                                    <th>域名/机器名</th>
+                                    <th>识别方式</th>
+                                    <th>添加时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="senderTableBody">
+                                <tr>
+                                    <td>邮箱地址</td>
+                                    <td>admin@company.com</td>
+                                    <td>某科技有限公司</td>
+                                    <td>company.com</td>
+                                    <td>手动添加</td>
+                                    <td>2024-03-19 15:30:00</td>
+                                    <td><span class="status-badge status-active">启用</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-view" onclick="viewSenderDetail('SND001')">查看</button>
+                                        <button class="btn-sm btn-edit" onclick="editSender('SND001')">编辑</button>
+                                        <button class="btn-sm btn-delete" onclick="deleteSender('SND001')">删除</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>机器名</td>
+                                    <td>PC-WORKSTATION-01</td>
+                                    <td>某工业集团</td>
+                                    <td>industrial.com</td>
+                                    <td>自动识别</td>
+                                    <td>2024-03-19 14:20:00</td>
+                                    <td><span class="status-badge status-active">启用</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-view" onclick="viewSenderDetail('SND002')">查看</button>
+                                        <button class="btn-sm btn-edit" onclick="editSender('SND002')">编辑</button>
+                                        <button class="btn-sm btn-delete" onclick="deleteSender('SND002')">删除</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn" id="senderPrevBtn" onclick="changeSenderPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="senderPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="senderPageRange">显示 1-5 条</span>，共 <span id="senderTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="senderJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToSenderPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="senderNextBtn" onclick="changeSenderPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="receiverTab" class="sub-tab-content">
+                    <div class="identity-methods">
+                        <h3>接收者识别方法</h3>
+                        <div class="method-grid">
+                            <div class="method-card">
+                                <div class="method-icon">📍</div>
+                                <h4>IP地址识别</h4>
+                                <p>根据目标IP地址识别接收者身份</p>
+                                <div class="method-status">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">已启用</span>
+                                </div>
+                            </div>
+                            <div class="method-card">
+                                <div class="method-icon">📧</div>
+                                <h4>电子邮件地址识别</h4>
+                                <p>根据收件人邮箱地址识别</p>
+                                <div class="method-status">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">已启用</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <input type="text" id="receiverSearch" placeholder="搜索IP、邮箱、URL..." onkeyup="searchReceiver()">
+                            <button class="btn-search" onclick="searchReceiver()">搜索</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllReceiver" onclick="toggleSelectAll('receiver')"></th>
+                                    <th>识别类型</th>
+                                    <th>识别标识</th>
+                                    <th>关联企业</th>
+                                    <th>识别方式</th>
+                                    <th>添加时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiverTableBody">
+                                <tr>
+                                    <td>邮箱地址</td>
+                                    <td>contact@target.com</td>
+                                    <td>目标公司B</td>
+                                    <td>手动添加</td>
+                                    <td>2024-03-19 11:00:00</td>
+                                    <td><span class="status-badge status-active">启用</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-view" onclick="viewReceiverDetail('RCV001')">查看</button>
+                                        <button class="btn-sm btn-edit" onclick="editReceiver('RCV001')">编辑</button>
+                                        <button class="btn-sm btn-delete" onclick="deleteReceiver('RCV001')">删除</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn" id="receiverPrevBtn" onclick="changeReceiverPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="receiverPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="receiverPageRange">显示 1-5 条</span>，共 <span id="receiverTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="receiverJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToReceiverPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="receiverNextBtn" onclick="changeReceiverPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="rulesTab" class="sub-tab-content">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <input type="text" id="rulesSearch" placeholder="搜索规则名称..." onkeyup="searchRules()">
+                            <button class="btn-search" onclick="searchRules()">搜索</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="showRulesModal('add')">新增规则</button>
+                            <button class="btn-secondary" onclick="exportRules()">导出规则</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllRules" onclick="toggleSelectAll('rules')"></th>
+                                    <th>规则编号</th>
+                                    <th>规则名称</th>
+                                    <th>规则类型</th>
+                                    <th>匹配模式</th>
+                                    <th>优先级</th>
+                                    <th>识别对象</th>
+                                    <th>创建时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rulesTableBody">
+                                <tr>
+                                    <td>RULE001</td>
+                                    <td>企业邮箱识别规则</td>
+                                    <td><span class="type-badge email">邮箱规则</span></td>
+                                    <td>@company.com</td>
+                                    <td>高</td>
+                                    <td>发送者</td>
+                                    <td>2024-03-15 10:00:00</td>
+                                    <td><span class="status-badge status-active">启用</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-view" onclick="viewRulesDetail('RULE001')">查看</button>
+                                        <button class="btn-sm btn-edit" onclick="editRules('RULE001')">编辑</button>
+                                        <button class="btn-sm btn-delete" onclick="deleteRules('RULE001')">删除</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>RULE002</td>
+                                    <td>内网IP段识别</td>
+                                    <td><span class="type-badge ip">IP规则</span></td>
+                                    <td>192.168.*</td>
+                                    <td>高</td>
+                                    <td>发送者</td>
+                                    <td>2024-03-15 11:30:00</td>
+                                    <td><span class="status-badge status-active">启用</span></td>
+                                    <td>
+                                        <button class="btn-sm btn-view" onclick="viewRulesDetail('RULE002')">查看</button>
+                                        <button class="btn-sm btn-edit" onclick="editRules('RULE002')">编辑</button>
+                                        <button class="btn-sm btn-delete" onclick="deleteRules('RULE002')">删除</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn" id="rulesPrevBtn" onclick="changeRulesPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="rulesPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="rulesPageRange">显示 1-5 条</span>，共 <span id="rulesTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="rulesJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToRulesPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="rulesNextBtn" onclick="changeRulesPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="recordsTab" class="sub-tab-content">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <input type="text" id="recordsSearch" placeholder="搜索识别标识、企业名称..." onkeyup="searchRecords()">
+                            <button class="btn-search" onclick="searchRecords()">搜索</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-secondary" onclick="exportRecords()">导出记录</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllRecords" onclick="toggleSelectAll('records')"></th>
+                                    <th>记录ID</th>
+                                    <th>识别类型</th>
+                                    <th>识别标识</th>
+                                    <th>识别企业</th>
+                                    <th>识别规则</th>
+                                    <th>识别时间</th>
+                                    <th>识别结果</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsTableBody">
+                                <tr>
+                                    <td>REC20240320001</td>
+                                    <td>发送者识别</td>
+                                    <td>admin@tech.com</td>
+                                    <td>某科技有限公司</td>
+                                    <td>企业邮箱识别规则</td>
+                                    <td>2024-03-20 15:30:00</td>
+                                    <td><span class="status-badge status-active">成功</span></td>
+                                    <td><button class="btn-sm btn-view">查看</button></td>
+                                </tr>
+                            </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn" id="recordsPrevBtn" onclick="changeRecordsPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="recordsPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="recordsPageRange">显示 1-5 条</span>，共 <span id="recordsTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="recordsJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToRecordsPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="recordsNextBtn" onclick="changeRecordsPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="modal" id="scanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>创建扫描任务</h3>
+                <span class="close" onclick="closeScanModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="scanForm">
+                    <div class="form-group">
+                        <label>扫描模式 *</label>
+                        <select id="scanMode" required>
+                            <option value="full">全盘扫描</option>
+                            <option value="quick">快速扫描</option>
+                            <option value="custom">自定义路径</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="pathGroup" style="display:none;">
+                        <label>扫描路径</label>
+                        <input type="text" id="scanPath" placeholder="请输入要扫描的路径">
+                    </div>
+                    <div class="form-group">
+                        <label>检测类型</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" checked> 关键字检测</label>
+                            <label><input type="checkbox" checked> 正则表达式</label>
+                            <label><input type="checkbox" checked> 数据指纹</label>
+                            <label><input type="checkbox"> 图像识别</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>扫描选项</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" checked> 扫描压缩文件</label>
+                            <label><input type="checkbox"> 扫描隐藏文件</label>
+                            <label><input type="checkbox"> 扫描系统文件</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeScanModal()">取消</button>
+                <button class="btn-primary" onclick="startScan()">开始扫描</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看详情模态框 -->
+    <div class="modal" id="sensitiveDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>敏感文件详情</h3>
+                <span class="close" onclick="closeSensitiveDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="sensitiveDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeSensitiveDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 识别规则模态框 -->
+    <div class="modal" id="rulesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="rulesModalTitle">新增识别规则</h3>
+                <span class="close" onclick="closeRulesModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="rulesForm">
+                    <div class="form-group">
+                        <label>规则名称 *</label>
+                        <input type="text" id="rulesName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>规则类型 *</label>
+                        <select id="rulesType" required>
+                            <option value="">请选择</option>
+                            <option value="email">邮箱规则</option>
+                            <option value="ip">IP规则</option>
+                            <option value="domain">域名规则</option>
+                            <option value="url">URL规则</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>匹配模式 *</label>
+                        <input type="text" id="rulesPattern" required placeholder="例如：@company.com, 192.168.*, *.gov.cn">
+                    </div>
+                    <div class="form-group">
+                        <label>优先级 *</label>
+                        <select id="rulesPriority" required>
+                            <option value="">请选择</option>
+                            <option value="高">高</option>
+                            <option value="中">中</option>
+                            <option value="低">低</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>识别对象 *</label>
+                        <select id="rulesTarget" required>
+                            <option value="">请选择</option>
+                            <option value="发送者">发送者</option>
+                            <option value="接收者">接收者</option>
+                            <option value="全部">全部</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="rulesStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="rulesId" value="">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeRulesModal()">取消</button>
+                <button class="btn-primary" onclick="saveRules()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发送者识别模态框 -->
+    <div class="modal" id="senderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="senderModalTitle">新增发送者识别规则</h3>
+                <span class="close" onclick="closeSenderModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="senderForm">
+                    <div class="form-group">
+                        <label>识别类型 *</label>
+                        <select id="senderType" required>
+                            <option value="">请选择</option>
+                            <option value="邮箱地址">邮箱地址</option>
+                            <option value="机器名">机器名</option>
+                            <option value="登录名">登录名</option>
+                            <option value="URL">URL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>识别标识 *</label>
+                        <input type="text" id="senderIdentifier" required placeholder="例如：admin@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>关联企业 *</label>
+                        <input type="text" id="senderEnterprise" required placeholder="例如：某科技有限公司">
+                    </div>
+                    <div class="form-group">
+                        <label>域名/机器名 *</label>
+                        <input type="text" id="senderDomain" required placeholder="例如：company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>识别方式 *</label>
+                        <select id="senderMethod" required>
+                            <option value="">请选择</option>
+                            <option value="手动添加">手动添加</option>
+                            <option value="自动识别">自动识别</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="senderStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="senderId" value="">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeSenderModal()">取消</button>
+                <button class="btn-primary" onclick="saveSender()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 接收者识别模态框 -->
+    <div class="modal" id="receiverModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="receiverModalTitle">新增接收者识别规则</h3>
+                <span class="close" onclick="closeReceiverModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="receiverForm">
+                    <div class="form-group">
+                        <label>识别类型 *</label>
+                        <select id="receiverType" required>
+                            <option value="">请选择</option>
+                            <option value="邮箱地址">邮箱地址</option>
+                            <option value="URL">URL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>识别标识 *</label>
+                        <input type="text" id="receiverIdentifier" required placeholder="例如：contact@target.com">
+                    </div>
+                    <div class="form-group">
+                        <label>关联企业 *</label>
+                        <input type="text" id="receiverEnterprise" required placeholder="例如：目标公司B">
+                    </div>
+                    <div class="form-group">
+                        <label>识别方式 *</label>
+                        <select id="receiverMethod" required>
+                            <option value="">请选择</option>
+                            <option value="手动添加">手动添加</option>
+                            <option value="自动识别">自动识别</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="receiverStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="receiverId" value="">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeReceiverModal()">取消</button>
+                <button class="btn-primary" onclick="saveReceiver()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发送者识别详情模态框 -->
+    <div class="modal" id="senderDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>发送者识别规则详情</h3>
+                <span class="close" onclick="closeSenderDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="senderDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeSenderDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 接收者识别详情模态框 -->
+    <div class="modal" id="receiverDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>接收者识别规则详情</h3>
+                <span class="close" onclick="closeReceiverDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="receiverDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeReceiverDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 识别规则详情模态框 -->
+    <div class="modal" id="rulesDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>识别规则详情</h3>
+                <span class="close" onclick="closeRulesDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="rulesDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeRulesDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 记录详情模态框 -->
+    <div class="modal" id="recordDetailModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>识别记录详情</h3>
+                <span class="close" onclick="closeRecordDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="recordDetailContent"></div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeRecordDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知容器 -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page7.js"></script>
+</body>
+</html>

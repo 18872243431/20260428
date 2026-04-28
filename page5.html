@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>策略管理 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item active">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>策略管理</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="strategy-tabs">
+                <button class="tab-btn active" onclick="switchTab('content')">内容识别策略</button>
+                <button class="tab-btn" onclick="switchTab('protocol')">协议检测策略</button>
+                <button class="tab-btn" onclick="switchTab('identity')">身份检测策略</button>
+                <button class="tab-btn" onclick="switchTab('filetype')">文件类型检测</button>
+                <button class="tab-btn" onclick="switchTab('exception')">例外检测策略</button>
+                <button class="tab-btn" onclick="switchTab('composite')">复合检测策略</button>
+                <button class="tab-btn" onclick="switchTab('blacklist')">黑白名单策略</button>
+                <button class="tab-btn" onclick="switchTab('variable')">变量策略</button>
+            </div>
+
+            <div id="contentTab" class="tab-content active">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="strategyTotalCount">0</div>
+                            <div class="stat-label">内容识别规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="strategyEnabledCount">0</div>
+                            <div class="stat-label">启用规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏸️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="strategyDisabledCount">0</div>
+                            <div class="stat-label">停用规则</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索规则名称..." onkeyup="searchStrategy()">
+                        <button class="btn-search" onclick="searchStrategy()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showStrategyModal('add')">新增规则</button>
+                        <button class="btn-secondary" onclick="exportStrategy()">导出配置</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllStrategy" onclick="toggleSelectAllStrategy()"></th>
+                                <th>规则编号</th>
+                                <th>规则名称</th>
+                                <th>规则类型</th>
+                                <th>状态</th>
+                                <th>描述</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="strategyTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <button class="page-btn" id="prevBtn" onclick="changePage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <div class="page-info">
+                        <span id="pageRange">显示 1-5 条</span>，共 <span id="totalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="jumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="nextBtn" onclick="changePage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="protocolTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-info">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">协议签名规则</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="protocol-list">
+                    <div class="protocol-item">
+                        <div class="protocol-info">
+                            <h4>SMTP (电子邮件)</h4>
+                            <p>支持电子邮件传输协议检测</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="protocol-item">
+                        <div class="protocol-info">
+                            <h4>HTTP (Web)</h4>
+                            <p>支持HTTP协议流量检测</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="protocol-item">
+                        <div class="protocol-info">
+                            <h4>FTP (文件传输)</h4>
+                            <p>支持文件传输协议检测</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="protocol-item">
+                        <div class="protocol-info">
+                            <h4>IM:QQ</h4>
+                            <p>支持QQ即时通讯检测</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="protocol-item">
+                        <div class="protocol-info">
+                            <h4>POP3 / IMAP</h4>
+                            <p>支持邮件接收协议检测</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="protocol-item">
+                        <div class="protocol-info">
+                            <h4>HTTPS / SSL</h4>
+                            <p>支持加密流量检测</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="identityTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">👤</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="identityTotalCount">0</div>
+                            <div class="stat-label">身份检测规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="identityEnabledCount">0</div>
+                            <div class="stat-label">已启用</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏸️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="identityDisabledCount">0</div>
+                            <div class="stat-label">已停用</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="identitySearchInput" placeholder="搜索身份规则..." onkeyup="searchIdentity()">
+                        <button class="btn-search" onclick="searchIdentity()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showIdentityModal('add')">新增身份规则</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>规则编号</th>
+                                <th>规则名称</th>
+                                <th>检测类型</th>
+                                <th>检测方法</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="identityTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="identityPrevBtn" onclick="changeIdentityPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="identityPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="identityPageRange">显示 1-5 条</span>，共 <span id="identityTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="identityJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToIdentityPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="identityNextBtn" onclick="changeIdentityPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="filetypeTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="filetypeTotalCount">0</div>
+                            <div class="stat-label">文件类型规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="filetypeTypeCount">0</div>
+                            <div class="stat-label">文件类型数</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="filetypeSearchInput" placeholder="搜索文件类型..." onkeyup="searchFiletype()">
+                        <button class="btn-search" onclick="searchFiletype()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showFiletypeModal('add')">新增文件类型</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>规则编号</th>
+                                <th>文件类型</th>
+                                <th>扩展名</th>
+                                <th>大小限制</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="filetypeTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="filetypePrevBtn" onclick="changeFiletypePage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="filetypePageNumbers"></div>
+                    <div class="page-info">
+                        <span id="filetypePageRange">显示 1-5 条</span>，共 <span id="filetypeTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="filetypeJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToFiletypePage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="filetypeNextBtn" onclick="changeFiletypePage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="exceptionTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="exceptionTotalCount">0</div>
+                            <div class="stat-label">例外策略规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="exceptionRuleCount">0</div>
+                            <div class="stat-label">关联规则数</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="exceptionSearchInput" placeholder="搜索例外策略..." onkeyup="searchException()">
+                        <button class="btn-search" onclick="searchException()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showExceptionModal('add')">新增例外策略</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>规则编号</th>
+                                <th>策略名称</th>
+                                <th>例外类型</th>
+                                <th>例外条件</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exceptionTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="exceptionPrevBtn" onclick="changeExceptionPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="exceptionPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="exceptionPageRange">显示 1-5 条</span>，共 <span id="exceptionTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="exceptionJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToExceptionPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="exceptionNextBtn" onclick="changeExceptionPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="compositeTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔗</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="compositeTotalCount">0</div>
+                            <div class="stat-label">复合检测规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📐</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="compositeConditionCount">0</div>
+                            <div class="stat-label">平均条件数</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="compositeSearchInput" placeholder="搜索复合规则..." onkeyup="searchComposite()">
+                        <button class="btn-search" onclick="searchComposite()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showCompositeModal('add')">新增复合规则</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>规则编号</th>
+                                <th>规则名称</th>
+                                <th>条件数量</th>
+                                <th>逻辑关系</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compositeTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="compositePrevBtn" onclick="changeCompositePage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="compositePageNumbers"></div>
+                    <div class="page-info">
+                        <span id="compositePageRange">显示 1-5 条</span>，共 <span id="compositeTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="compositeJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToCompositePage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="compositeNextBtn" onclick="changeCompositePage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="blacklistTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🚫</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="blacklistTotalCount">0</div>
+                            <div class="stat-label">黑名单规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="whitelistCount">0</div>
+                            <div class="stat-label">白名单规则</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="blacklistSearchInput" placeholder="搜索黑白名单..." onkeyup="searchBlacklist()">
+                        <button class="btn-search" onclick="searchBlacklist()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showBlacklistModal('add')">新增名单规则</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>规则编号</th>
+                                <th>规则名称</th>
+                                <th>名单类型</th>
+                                <th>内容类型</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blacklistTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="blacklistPrevBtn" onclick="changeBlacklistPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="blacklistPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="blacklistPageRange">显示 1-5 条</span>，共 <span id="blacklistTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="blacklistJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToBlacklistPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="blacklistNextBtn" onclick="changeBlacklistPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="variableTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔧</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="variableTotalCount">0</div>
+                            <div class="stat-label">变量规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💾</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="variableDbCount">0</div>
+                            <div class="stat-label">数据库类型</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="variableSearchInput" placeholder="搜索变量..." onkeyup="searchVariable()">
+                        <button class="btn-search" onclick="searchVariable()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showVariableModal('add')">新增变量规则</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>规则编号</th>
+                                <th>变量名称</th>
+                                <th>变量类型</th>
+                                <th>数据库类型</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="variableTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="variablePrevBtn" onclick="changeVariablePage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="page-numbers" id="variablePageNumbers"></div>
+                    <div class="page-info">
+                        <span id="variablePageRange">显示 1-5 条</span>，共 <span id="variableTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="variableJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToVariablePage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="variableNextBtn" onclick="changeVariablePage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 策略管理模态框 -->
+    <div class="modal" id="strategyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="strategyModalTitle">新增策略规则</h3>
+                <span class="close" onclick="closeStrategyModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="strategyForm">
+                    <div class="form-group">
+                        <label>策略名称 *</label>
+                        <input type="text" id="strategyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>策略类型 *</label>
+                        <select id="strategyType" required>
+                            <option value="">请选择</option>
+                            <option value="访问控制">访问控制</option>
+                            <option value="安全策略">安全策略</option>
+                            <option value="备份策略">备份策略</option>
+                            <option value="审计策略">审计策略</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="strategyStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea id="strategyDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeStrategyModal()">取消</button>
+                <button class="btn-primary" onclick="saveStrategy()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看详情模态框 -->
+    <div class="modal" id="strategyDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>策略规则详情</h3>
+                <span class="close" onclick="closeStrategyDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="strategyDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeStrategyDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 复合检测策略模态框 -->
+    <div class="modal" id="compositeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="compositeModalTitle">新增复合检测规则</h3>
+                <span class="close" onclick="closeCompositeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="compositeForm">
+                    <div class="form-group">
+                        <label>规则名称 *</label>
+                        <input type="text" id="compositeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>条件数量 *</label>
+                        <input type="number" id="compositeConditions" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>逻辑关系 *</label>
+                        <select id="compositeLogic" required>
+                            <option value="AND">AND（且）- 所有条件都满足</option>
+                            <option value="OR">OR（或）- 满足任一条件</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="compositeStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                    <div id="conditionInputs"></div>
+                    <button type="button" class="btn-secondary" onclick="addConditionInput()">+ 添加条件</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeCompositeModal()">取消</button>
+                <button class="btn-primary" onclick="saveComposite()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 复合检测详情模态框 -->
+    <div class="modal" id="compositeDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>复合检测规则详情</h3>
+                <span class="close" onclick="closeCompositeDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="compositeDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeCompositeDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 身份检测策略模态框 -->
+    <div class="modal" id="identityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="identityModalTitle">新增身份检测规则</h3>
+                <span class="close" onclick="closeIdentityModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="identityForm">
+                    <div class="form-group">
+                        <label>规则名称 *</label>
+                        <input type="text" id="identityName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>检测类型 *</label>
+                        <select id="identityType" required>
+                            <option value="">请选择</option>
+                            <option value="发送者识别">发送者识别</option>
+                            <option value="接收者识别">接收者识别</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>检测方法 *</label>
+                        <input type="text" id="identityMethod" required placeholder="例如：IP地址匹配、邮箱地址匹配">
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="identityStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeIdentityModal()">取消</button>
+                <button class="btn-primary" onclick="saveIdentity()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 身份检测详情模态框 -->
+    <div class="modal" id="identityDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>身份检测规则详情</h3>
+                <span class="close" onclick="closeIdentityDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="identityDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeIdentityDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件类型检测模态框 -->
+    <div class="modal" id="filetypeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="filetypeModalTitle">新增文件类型规则</h3>
+                <span class="close" onclick="closeFiletypeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="filetypeForm">
+                    <div class="form-group">
+                        <label>文件类型 *</label>
+                        <input type="text" id="filetypeName" required placeholder="例如：Word文档、Excel表格">
+                    </div>
+                    <div class="form-group">
+                        <label>扩展名 *</label>
+                        <input type="text" id="filetypeExtension" required placeholder="例如：.doc, .docx">
+                    </div>
+                    <div class="form-group">
+                        <label>大小限制 *</label>
+                        <input type="text" id="filetypeSizeLimit" required placeholder="例如：50MB">
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="filetypeStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeFiletypeModal()">取消</button>
+                <button class="btn-primary" onclick="saveFiletype()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件类型详情模态框 -->
+    <div class="modal" id="filetypeDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>文件类型规则详情</h3>
+                <span class="close" onclick="closeFiletypeDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="filetypeDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeFiletypeDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 例外检测策略模态框 -->
+    <div class="modal" id="exceptionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="exceptionModalTitle">新增例外策略</h3>
+                <span class="close" onclick="closeExceptionModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="exceptionForm">
+                    <div class="form-group">
+                        <label>策略名称 *</label>
+                        <input type="text" id="exceptionName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>例外类型 *</label>
+                        <select id="exceptionType" required>
+                            <option value="">请选择</option>
+                            <option value="IP例外">IP例外</option>
+                            <option value="账户例外">账户例外</option>
+                            <option value="文件例外">文件例外</option>
+                            <option value="时间例外">时间例外</option>
+                            <option value="网络例外">网络例外</option>
+                            <option value="环境例外">环境例外</option>
+                            <option value="用户组例外">用户组例外</option>
+                            <option value="协议例外">协议例外</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>例外条件 *</label>
+                        <input type="text" id="exceptionCondition" required placeholder="例如：192.168.0.0/16">
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="exceptionStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeExceptionModal()">取消</button>
+                <button class="btn-primary" onclick="saveException()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 例外检测详情模态框 -->
+    <div class="modal" id="exceptionDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>例外策略详情</h3>
+                <span class="close" onclick="closeExceptionDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="exceptionDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeExceptionDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 黑白名单策略模态框 -->
+    <div class="modal" id="blacklistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="blacklistModalTitle">新增名单规则</h3>
+                <span class="close" onclick="closeBlacklistModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="blacklistForm">
+                    <div class="form-group">
+                        <label>规则名称 *</label>
+                        <input type="text" id="blacklistName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>名单类型 *</label>
+                        <select id="blacklistType" required>
+                            <option value="">请选择</option>
+                            <option value="黑名单">黑名单</option>
+                            <option value="白名单">白名单</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>内容类型 *</label>
+                        <select id="blacklistContentType" required>
+                            <option value="">请选择</option>
+                            <option value="IP地址">IP地址</option>
+                            <option value="SQL语句">SQL语句</option>
+                            <option value="账号">账号</option>
+                            <option value="域名">域名</option>
+                            <option value="文件MD5">文件MD5</option>
+                            <option value="应用名称">应用名称</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="blacklistStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeBlacklistModal()">取消</button>
+                <button class="btn-primary" onclick="saveBlacklist()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 黑白名单详情模态框 -->
+    <div class="modal" id="blacklistDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>名单规则详情</h3>
+                <span class="close" onclick="closeBlacklistDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="blacklistDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeBlacklistDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 变量策略模态框 -->
+    <div class="modal" id="variableModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="variableModalTitle">新增变量规则</h3>
+                <span class="close" onclick="closeVariableModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="variableForm">
+                    <div class="form-group">
+                        <label>变量名称 *</label>
+                        <input type="text" id="variableName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>变量类型 *</label>
+                        <select id="variableType" required>
+                            <option value="">请选择</option>
+                            <option value="绑定变量">绑定变量</option>
+                            <option value="预处理变量">预处理变量</option>
+                            <option value="参数变量">参数变量</option>
+                            <option value="会话变量">会话变量</option>
+                            <option value="用户变量">用户变量</option>
+                            <option value="临时变量">临时变量</option>
+                            <option value="局部变量">局部变量</option>
+                            <option value="全局变量">全局变量</option>
+                            <option value="系统变量">系统变量</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>数据库类型 *</label>
+                        <select id="variableDbType" required>
+                            <option value="">请选择</option>
+                            <option value="Oracle">Oracle</option>
+                            <option value="MySQL">MySQL</option>
+                            <option value="PostgreSQL">PostgreSQL</option>
+                            <option value="SQL Server">SQL Server</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="variableStatus" required>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeVariableModal()">取消</button>
+                <button class="btn-primary" onclick="saveVariable()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 变量策略详情模态框 -->
+    <div class="modal" id="variableDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>变量规则详情</h3>
+                <span class="close" onclick="closeVariableDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="variableDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeVariableDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知容器 -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page5.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接口管理 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item active">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>接口管理</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="interface-info">
+                <h3>部省两级通信接口</h3>
+                <div class="interface-details">
+                    <div class="detail-item">
+                        <span class="detail-label">接口类型：</span>
+                        <span class="detail-value">文件传输接口</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">传输协议：</span>
+                        <span class="detail-value">FTP / SFTP</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">数据格式：</span>
+                        <span class="detail-value">TXT文件 + 压缩加密</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">加密方式：</span>
+                        <span class="detail-value">AES-256</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">压缩格式：</span>
+                        <span class="detail-value">ZIP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interface-types">
+                <h3>数据报送接口类型</h3>
+                <div class="type-list">
+                    <div class="type-item">
+                        <div class="type-icon">📊</div>
+                        <div class="type-info">
+                            <h4>数据资产上报</h4>
+                            <p>上报企业数据资产信息，包括资产名称、类型、状态等</p>
+                        </div>
+                        <div class="type-status">正常</div>
+                    </div>
+                    <div class="type-item">
+                        <div class="type-icon">🚨</div>
+                        <div class="type-info">
+                            <h4>泄露资产数据报送</h4>
+                            <p>报送疑似数据泄露的资产信息，用于追踪溯源</p>
+                        </div>
+                        <div class="type-status">正常</div>
+                    </div>
+                    <div class="type-item">
+                        <div class="type-icon">⚠️</div>
+                        <div class="type-info">
+                            <h4>安全事件报送</h4>
+                            <p>报送数据安全事件信息，包括事件详情和处理结果</p>
+                        </div>
+                        <div class="type-status">正常</div>
+                    </div>
+                    <div class="type-item">
+                        <div class="type-icon">📋</div>
+                        <div class="type-info">
+                            <h4>信息库报送</h4>
+                            <p>报送企业备案信息、设备信息、账号信息等</p>
+                        </div>
+                        <div class="type-status">正常</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/notification.js"></script>
+</body>
+</html>

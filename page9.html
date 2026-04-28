@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指令管理 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item active">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>指令管理</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">📤</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statTotalSent">25</div>
+                        <div class="stat-label">已下发指令</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statInProgress">9</div>
+                        <div class="stat-label">执行中指令</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statCompleted">8</div>
+                        <div class="stat-label">已完成指令</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📥</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statTotalReceived">156</div>
+                        <div class="stat-label">接收上报数据</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="command-tabs">
+                <button class="tab-btn active" onclick="switchCommandTab('send')">下发指令</button>
+                <button class="tab-btn" onclick="switchCommandTab('receive')">接收上报</button>
+                <button class="tab-btn" onclick="switchCommandTab('history')">指令历史</button>
+            </div>
+
+            <div id="sendTab" class="tab-content active">
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索指令名称、编号..." onkeyup="searchCommand()">
+                        <button class="btn-search" onclick="searchCommand()">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11 11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            搜索
+                        </button>
+                    </div>
+                    <div class="filter-box">
+                        <select id="statusFilter" onchange="filterCommand()">
+                            <option value="">全部状态</option>
+                            <option value="待下发">待下发</option>
+                            <option value="执行中">执行中</option>
+                            <option value="已完成">已完成</option>
+                            <option value="已取消">已取消</option>
+                        </select>
+                        <select id="targetFilter" onchange="filterCommand()">
+                            <option value="">全部目标</option>
+                            <option value="北京">北京</option>
+                            <option value="上海">上海</option>
+                            <option value="广东">广东</option>
+                            <option value="浙江">浙江</option>
+                            <option value="江苏">江苏</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showCommandModal('add')">新建指令</button>
+                        <button class="btn-secondary" onclick="exportCommand()">导出记录</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="commandTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllCommand" onclick="toggleSelectAllCommand()"></th>
+                                <th>指令编号</th>
+                                <th>指令名称</th>
+                                <th>目标省份</th>
+                                <th>指令类型</th>
+                                <th>下发时间</th>
+                                <th>截止时间</th>
+                                <th>状态</th>
+                                <th>执行人</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="commandTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="prevBtn" onclick="changeCommandPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <div class="page-info">
+                        <span id="pageRange">显示 1-5 条</span>，共 <span id="totalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="jumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="nextBtn" onclick="changeCommandPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="receiveTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info"><div class="stat-value" id="assetCount">45</div><div class="stat-label">数据资产上报</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-info"><div class="stat-value" id="leakCount">23</div><div class="stat-label">泄露资产上报</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info"><div class="stat-value" id="eventCount">67</div><div class="stat-label">安全事件上报</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info"><div class="stat-value" id="databaseCount">21</div><div class="stat-label">信息库上报</div></div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="receiveSearch" placeholder="搜索上报内容..." onkeyup="searchReceive()">
+                        <button class="btn-search" onclick="searchReceive()">搜索</button>
+                    </div>
+                    <div class="filter-box">
+                        <select id="receiveTypeFilter" onchange="filterReceive()">
+                            <option value="">全部类型</option>
+                            <option value="asset">数据资产</option>
+                            <option value="leak">泄露资产</option>
+                            <option value="event">安全事件</option>
+                            <option value="database">信息库</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="exportReceive()">导出记录</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="receiveTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllReceive" onclick="toggleSelectAllReceive()"></th>
+                                <th>上报ID</th>
+                                <th>上报类型</th>
+                                <th>来源省份</th>
+                                <th>上报内容摘要</th>
+                                <th>上报时间</th>
+                                <th>处理状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receiveTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="receivePrevBtn" onclick="changeReceivePage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="receivePageNumbers"></div>
+                    <div class="page-info">
+                        <span id="receivePageRange">显示 1-5 条</span>，共 <span id="receiveTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="receiveJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToReceivePage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="receiveNextBtn" onclick="changeReceivePage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="historyTab" class="tab-content">
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="historySearch" placeholder="搜索指令名称、编号..." onkeyup="searchHistory()">
+                        <button class="btn-search" onclick="searchHistory()">搜索</button>
+                    </div>
+                    <div class="filter-box">
+                        <select id="historyStatusFilter" onchange="filterHistory()">
+                            <option value="">全部状态</option>
+                            <option value="已完成">已完成</option>
+                            <option value="已取消">已取消</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="exportHistory()">导出记录</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllHistory" onclick="toggleSelectAllHistory()"></th>
+                                <th>指令编号</th>
+                                <th>指令名称</th>
+                                <th>目标省份</th>
+                                <th>指令类型</th>
+                                <th>下发时间</th>
+                                <th>完成时间</th>
+                                <th>执行结果</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="historyPrevBtn" onclick="changeHistoryPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="historyPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="historyPageRange">显示 1-5 条</span>，共 <span id="historyTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="historyJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToHistoryPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="historyNextBtn" onclick="changeHistoryPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="commandModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 id="commandModalTitle">新建指令</h3>
+                <span class="close" onclick="closeCommandModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="commandForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>指令名称 *</label>
+                            <input type="text" id="commandName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>指令类型 *</label>
+                            <select id="commandType" required>
+                                <option value="">请选择</option>
+                                <option value="监测指令">监测指令</option>
+                                <option value="溯源指令">溯源指令</option>
+                                <option value="配置指令">配置指令</option>
+                                <option value="检测指令">检测指令</option>
+                                <option value="通知指令">通知指令</option>
+                                <option value="统计指令">统计指令</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>目标省份 *</label>
+                            <select id="commandTarget" required>
+                                <option value="">请选择</option>
+                                <option value="北京">北京</option>
+                                <option value="上海">上海</option>
+                                <option value="广东">广东</option>
+                                <option value="浙江">浙江</option>
+                                <option value="江苏">江苏</option>
+                                <option value="all">全部省份</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>截止时间 *</label>
+                            <input type="datetime-local" id="commandDeadline" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>指令内容 *</label>
+                        <textarea id="commandContent" rows="5" required placeholder="请详细描述指令内容和要求"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>附件</label>
+                        <input type="file" id="commandFile">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeCommandModal()">取消</button>
+                <button class="btn-info" onclick="saveCommand('draft')">保存草稿</button>
+                <button class="btn-primary" onclick="saveCommand('send')">立即下发</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="commandDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>指令详情</h3>
+                <span class="close" onclick="closeCommandDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="commandDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeCommandDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="receiveDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>上报详情</h3>
+                <span class="close" onclick="closeReceiveDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="receiveDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeReceiveDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="historyDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>历史指令详情</h3>
+                <span class="close" onclick="closeHistoryDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="historyDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeHistoryDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page10.js"></script>
+</body>
+</html>

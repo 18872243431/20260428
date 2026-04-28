@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据资产分析与服务 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item active">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>数据资产分析与服务</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value">3,456</div>
+                        <div class="stat-label">分析任务数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <div class="stat-value">234</div>
+                        <div class="stat-label">服务接口数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏷️</div>
+                    <div class="stat-info">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">画像数量</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value">96.8%</div>
+                        <div class="stat-label">服务可用率</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索分析名称..." onkeyup="searchAnalysis()">
+                    <button class="btn-search" onclick="searchAnalysis()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        搜索
+                    </button>
+                </div>
+                <div class="filter-box">
+                    <select id="typeFilter" onchange="filterAnalysis()">
+                        <option value="">全部类型</option>
+                        <option value="资产画像">资产画像</option>
+                        <option value="趋势分析">趋势分析</option>
+                        <option value="风险评估">风险评估</option>
+                        <option value="合规检查">合规检查</option>
+                    </select>
+                    <select id="statusFilter" onchange="filterAnalysis()">
+                        <option value="">全部状态</option>
+                        <option value="已完成">已完成</option>
+                        <option value="进行中">进行中</option>
+                        <option value="待执行">待执行</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="showAnalysisModal('add')">新增分析</button>
+                    <button class="btn-secondary" onclick="exportAnalysis()">导出报告</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="analysisTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllAnalysis" onclick="toggleSelectAllAnalysis()"></th>
+                            <th>分析编号</th>
+                            <th>分析名称</th>
+                            <th>分析类型</th>
+                            <th>分析对象</th>
+                            <th>创建时间</th>
+                            <th>完成时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analysisTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevAnalysisBtn" onclick="changeAnalysisPage('prev')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="page-numbers" id="analysisPageNumbers"></div>
+                <div class="page-info">
+                    <span id="analysisPageRange">显示 1-5 条</span>，共 <span id="analysisTotalPagesDisplay">0</span> 条
+                    <span class="page-jumper">
+                        跳至
+                        <input type="number" id="analysisJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToAnalysisPage()">
+                        <span>页</span>
+                    </span>
+                </div>
+                <button class="page-btn" id="nextAnalysisBtn" onclick="changeAnalysisPage('next')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <div class="modal" id="analysisDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>分析详情</h3>
+                <span class="close" onclick="closeAnalysisDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="analysisDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeAnalysisDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="analysisModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="analysisModalTitle">新增分析</h3>
+                <span class="close" onclick="closeAnalysisModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="analysisForm">
+                    <div class="form-group">
+                        <label>分析名称 *</label>
+                        <input type="text" id="analysisName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>分析类型 *</label>
+                        <select id="analysisType" required>
+                            <option value="">请选择</option>
+                            <option value="资产画像">资产画像</option>
+                            <option value="趋势分析">趋势分析</option>
+                            <option value="风险评估">风险评估</option>
+                            <option value="合规检查">合规检查</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>分析对象 *</label>
+                        <input type="text" id="analysisTarget" required>
+                    </div>
+                    <div class="form-group">
+                        <label>分析说明</label>
+                        <textarea id="analysisDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeAnalysisModal()">取消</button>
+                <button class="btn-primary" onclick="saveAnalysis()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page16.js"></script>
+</body>
+</html>

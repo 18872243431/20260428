@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业内部数据安全管理系统 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item active">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>企业内部数据安全管理系统</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value">4,567</div>
+                        <div class="stat-label">资产总数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏷️</div>
+                    <div class="stat-info">
+                        <div class="stat-value">234</div>
+                        <div class="stat-label">分类分级数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-info">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">流转监测数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value">97.8%</div>
+                        <div class="stat-label">合规率</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索资产名称..." onkeyup="searchInternal()">
+                    <button class="btn-search" onclick="searchInternal()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        搜索
+                    </button>
+                </div>
+                <div class="filter-box">
+                    <select id="typeFilter" onchange="filterInternal()">
+                        <option value="">全部类型</option>
+                        <option value="数据采集">数据采集</option>
+                        <option value="数据存储">数据存储</option>
+                        <option value="数据传输">数据传输</option>
+                        <option value="数据销毁">数据销毁</option>
+                    </select>
+                    <select id="statusFilter" onchange="filterInternal()">
+                        <option value="">全部状态</option>
+                        <option value="正常">正常</option>
+                        <option value="异常">异常</option>
+                        <option value="待处理">待处理</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="showInternalModal('add')">新增资产</button>
+                    <button class="btn-secondary" onclick="exportInternal()">导出报告</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="internalTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllInternal" onclick="toggleSelectAllInternal()"></th>
+                            <th>资产编号</th>
+                            <th>资产名称</th>
+                            <th>数据类型</th>
+                            <th>处理环节</th>
+                            <th>数据级别</th>
+                            <th>更新时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="internalTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevInternalBtn" onclick="changeInternalPage('prev')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="page-numbers" id="internalPageNumbers"></div>
+                <div class="page-info">
+                    <span id="internalPageRange">显示 1-5 条</span>，共 <span id="internalTotalPagesDisplay">0</span> 条
+                    <span class="page-jumper">
+                        跳至
+                        <input type="number" id="internalJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToInternalPage()">
+                        <span>页</span>
+                    </span>
+                </div>
+                <button class="page-btn" id="nextInternalBtn" onclick="changeInternalPage('next')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <div class="modal" id="internalDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>资产详情</h3>
+                <span class="close" onclick="closeInternalDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="internalDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeInternalDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="internalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="internalModalTitle">新增资产</h3>
+                <span class="close" onclick="closeInternalModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="internalForm">
+                    <div class="form-group">
+                        <label>资产名称 *</label>
+                        <input type="text" id="internalName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>数据类型 *</label>
+                        <select id="internalType" required>
+                            <option value="">请选择</option>
+                            <option value="个人信息">个人信息</option>
+                            <option value="业务数据">业务数据</option>
+                            <option value="系统数据">系统数据</option>
+                            <option value="日志数据">日志数据</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>处理环节 *</label>
+                        <select id="internalStage" required>
+                            <option value="">请选择</option>
+                            <option value="采集">采集</option>
+                            <option value="使用">使用</option>
+                            <option value="存储">存储</option>
+                            <option value="传输">传输</option>
+                            <option value="开放共享">开放共享</option>
+                            <option value="销毁">销毁</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>数据级别 *</label>
+                        <select id="internalLevel" required>
+                            <option value="">请选择</option>
+                            <option value="核心数据">核心数据</option>
+                            <option value="重要数据">重要数据</option>
+                            <option value="一般数据">一般数据</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>资产说明</label>
+                        <textarea id="internalDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeInternalModal()">取消</button>
+                <button class="btn-primary" onclick="saveInternal()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page19.js"></script>
+</body>
+</html>

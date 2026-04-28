@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全局研判 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item active">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>全局研判 - 数据库审计</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="audit-tabs">
+                <button class="tab-btn active" onclick="switchAuditTab('blacklist')">黑白名单</button>
+                <button class="tab-btn" onclick="switchAuditTab('variable')">变量策略</button>
+                <button class="tab-btn" onclick="switchAuditTab('field')">关注字段值提取</button>
+                <button class="tab-btn" onclick="switchAuditTab('auditlog')">审计日志</button>
+            </div>
+
+            <div id="blacklistTab" class="tab-content active">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🚫</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="blacklistCount">0</div>
+                            <div class="stat-label">黑名单规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="whitelistCount">0</div>
+                            <div class="stat-label">白名单规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="todayBlocked">0</div>
+                            <div class="stat-label">今日拦截</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="blacklistSearch" placeholder="搜索IP、账号、SQL语句..." onkeyup="searchBlacklist()">
+                        <button class="btn-search" onclick="searchBlacklist()">搜索</button>
+                    </div>
+                    <div class="filter-box">
+                        <select id="listTypeFilter" onchange="filterBlacklist()">
+                            <option value="">全部类型</option>
+                            <option value="black">黑名单</option>
+                            <option value="white">白名单</option>
+                        </select>
+                        <select id="listCategoryFilter" onchange="filterBlacklist()">
+                            <option value="">全部类别</option>
+                            <option value="ip">IP地址</option>
+                            <option value="account">账号</option>
+                            <option value="sql">SQL语句</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showBlacklistModal('add')">新增规则</button>
+                        <button class="btn-secondary" onclick="exportBlacklist()">导出</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllBlacklist" onclick="toggleSelectAllPage6('blacklist')"></th>
+                                <th>规则ID</th>
+                                <th>类型</th>
+                                <th>类别</th>
+                                <th>内容</th>
+                                <th>来源</th>
+                                <th>创建时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blacklistTableBody">
+                            <tr>
+                                <td>BL001</td>
+                                <td><span class="list-badge blacklist">黑名单</span></td>
+                                <td>IP地址</td>
+                                <td>192.168.1.100</td>
+                                <td>系统自动</td>
+                                <td>2024-03-15 10:30:00</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>BL002</td>
+                                <td><span class="list-badge blacklist">黑名单</span></td>
+                                <td>SQL语句</td>
+                                <td>DROP TABLE</td>
+                                <td>手动添加</td>
+                                <td>2024-03-15 09:15:00</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>WL001</td>
+                                <td><span class="list-badge whitelist">白名单</span></td>
+                                <td>账号</td>
+                                <td>admin_backup</td>
+                                <td>手动添加</td>
+                                <td>2024-03-14 16:20:00</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>BL003</td>
+                                <td><span class="list-badge blacklist">黑名单</span></td>
+                                <td>IP地址</td>
+                                <td>10.0.0.50</td>
+                                <td>系统自动</td>
+                                <td>2024-03-14 14:45:00</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>WL002</td>
+                                <td><span class="list-badge whitelist">白名单</span></td>
+                                <td>SQL语句</td>
+                                <td>SELECT * FROM user_log</td>
+                                <td>手动添加</td>
+                                <td>2024-03-14 11:30:00</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <button class="page-btn" id="blacklistPrevBtn" onclick="changeBlacklistPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="blacklistPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="blacklistPageRange">显示 1-5 条</span>，共 <span id="blacklistTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="blacklistJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToBlacklistPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="blacklistNextBtn" onclick="changeBlacklistPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="variableTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔢</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="varTotal">0</div>
+                            <div class="stat-label">变量规则</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🗄️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="varOracle">0</div>
+                            <div class="stat-label">Oracle绑定变量</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💾</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="varOther">0</div>
+                            <div class="stat-label">其他数据库变量</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="variableSearch" placeholder="搜索变量名称..." onkeyup="searchVariable()">
+                        <button class="btn-search" onclick="searchVariable()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showVariableModal('add')">新增变量规则</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllVariable" onclick="toggleSelectAllPage6('variable')"></th>
+                                <th>变量名称</th>
+                                <th>数据库类型</th>
+                                <th>变量类型</th>
+                                <th>检测规则</th>
+                                <th>创建时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="variableTableBody">
+                            <tr>
+                                <td>:user_id</td>
+                                <td>Oracle</td>
+                                <td>绑定变量</td>
+                                <td>数值范围检查</td>
+                                <td>2024-03-10</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>@param_name</td>
+                                <td>MySQL</td>
+                                <td>参数变量</td>
+                                <td>SQL注入检测</td>
+                                <td>2024-03-10</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>$1, $2</td>
+                                <td>PostgreSQL</td>
+                                <td>位置参数</td>
+                                <td>格式验证</td>
+                                <td>2024-03-11</td>
+                                <td><span class="status-badge status-active">启用</span></td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <button class="page-btn" id="variablePrevBtn" onclick="changeVariablePage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="variablePageNumbers"></div>
+                    <div class="page-info">
+                        <span id="variablePageRange">显示 1-5 条</span>，共 <span id="variableTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="variableJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToVariablePage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="variableNextBtn" onclick="changeVariablePage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="fieldTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="fieldTotal">0</div>
+                            <div class="stat-label">关注字段规则</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="fieldSearch" placeholder="搜索字段名称..." onkeyup="searchField()">
+                        <button class="btn-search" onclick="searchField()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="showFieldModal('add')">新增字段规则</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllField" onclick="toggleSelectAllPage6('field')"></th>
+                                <th>字段名称</th>
+                                <th>所属表</th>
+                                <th>数据库</th>
+                                <th>提取规则</th>
+                                <th>敏感级别</th>
+                                <th>创建时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fieldTableBody">
+                            <tr>
+                                <td>id_card</td>
+                                <td>user_info</td>
+                                <td>user_db</td>
+                                <td>身份证号提取</td>
+                                <td><span class="level-badge level-high">高危</span></td>
+                                <td>2024-03-05</td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>phone_number</td>
+                                <td>user_info</td>
+                                <td>user_db</td>
+                                <td>手机号提取</td>
+                                <td><span class="level-badge level-high">高危</span></td>
+                                <td>2024-03-05</td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>bank_card</td>
+                                <td>payment_info</td>
+                                <td>finance_db</td>
+                                <td>银行卡号提取</td>
+                                <td><span class="level-badge level-high">高危</span></td>
+                                <td>2024-03-06</td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>salary</td>
+                                <td>employee_info</td>
+                                <td>hr_db</td>
+                                <td>薪资范围提取</td>
+                                <td><span class="level-badge level-medium">中危</span></td>
+                                <td>2024-03-07</td>
+                                <td>
+                                    <button class="btn-sm btn-edit">编辑</button>
+                                    <button class="btn-sm btn-delete">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 分页 -->
+                <div class="pagination">
+                    <button class="page-btn" id="fieldPrevBtn" onclick="changeFieldPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="fieldPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="fieldPageRange">显示 1-5 条</span>，共 <span id="fieldTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="fieldJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToFieldPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="fieldNextBtn" onclick="changeFieldPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 审计日志 -->
+            <div id="auditlogTab" class="tab-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="auditTotal">0</div>
+                            <div class="stat-label">审计记录总数</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚫</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="auditBlocked">0</div>
+                            <div class="stat-label">今日拦截</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="auditWarning">0</div>
+                            <div class="stat-label">安全警告</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="auditSuccess">0</div>
+                            <div class="stat-label">正常访问</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="auditSearch" placeholder="搜索IP、用户、操作..." onkeyup="searchAuditLog()">
+                        <button class="btn-search" onclick="searchAuditLog()">搜索</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="exportAuditLog()">导出日志</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllAudit" onclick="toggleSelectAllPage6('audit')"></th>
+                                <th>记录ID</th>
+                                <th>操作时间</th>
+                                <th>操作类型</th>
+                                <th>操作用户</th>
+                                <th>IP地址</th>
+                                <th>数据库</th>
+                                <th>操作内容</th>
+                                <th>操作结果</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" id="auditPrevBtn" onclick="changeAuditPage('prev')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="page-numbers" id="auditPageNumbers"></div>
+                    <div class="page-info">
+                        <span id="auditPageRange">显示 1-5 条</span>，共 <span id="auditTotalPagesDisplay">0</span> 条
+                        <span class="page-jumper">
+                            跳至
+                            <input type="number" id="auditJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToAuditPage()">
+                            <span>页</span>
+                        </span>
+                    </div>
+                    <button class="page-btn" id="auditNextBtn" onclick="changeAuditPage('next')">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 黑白名单模态框 -->
+    <div class="modal" id="blacklistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="blacklistModalTitle">新增黑白名单规则</h3>
+                <span class="close" onclick="closeBlacklistModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="blacklistForm" onsubmit="event.preventDefault(); saveBlacklist();">
+                    <div class="form-group">
+                        <label>规则名称 *</label>
+                        <input type="text" id="blacklistName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>类型 *</label>
+                        <select id="blacklistType" required>
+                            <option value="">请选择</option>
+                            <option value="黑名单">黑名单</option>
+                            <option value="白名单">白名单</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>类别 *</label>
+                        <select id="blacklistCategory" required>
+                            <option value="">请选择</option>
+                            <option value="IP地址">IP地址</option>
+                            <option value="域名">域名</option>
+                            <option value="SQL语句">SQL语句</option>
+                            <option value="账号">账号</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>值 *</label>
+                        <input type="text" id="blacklistValue" required>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select id="blacklistStatus" required>
+                            <option value="启用">启用</option>
+                            <option value="停用">停用</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="blacklistId" value="">
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeBlacklistModal()">取消</button>
+                        <button type="submit" class="btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 变量规则模态框 -->
+    <div class="modal" id="variableModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="variableModalTitle">新增变量规则</h3>
+                <span class="close" onclick="closeVariableModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="variableForm" onsubmit="event.preventDefault(); saveVariable();">
+                    <div class="form-group">
+                        <label>变量名称 *</label>
+                        <input type="text" id="variableName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>变量类型 *</label>
+                        <select id="variableType" required>
+                            <option value="">请选择</option>
+                            <option value="字符串">字符串</option>
+                            <option value="数字">数字</option>
+                            <option value="日期">日期</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>值 *</label>
+                        <input type="text" id="variableValue" required>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea id="variableDescription" rows="3"></textarea>
+                    </div>
+                    <input type="hidden" id="variableId" value="">
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeVariableModal()">取消</button>
+                        <button type="submit" class="btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 字段规则模态框 -->
+    <div class="modal" id="fieldModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="fieldModalTitle">新增字段规则</h3>
+                <span class="close" onclick="closeFieldModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="fieldForm" onsubmit="event.preventDefault(); saveField();">
+                    <div class="form-group">
+                        <label>字段名称 *</label>
+                        <input type="text" id="fieldName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>提取规则 *</label>
+                        <input type="text" id="fieldPattern" required placeholder="例如：\d{17}[\dXx]">
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea id="fieldDescription" rows="3"></textarea>
+                    </div>
+                    <input type="hidden" id="fieldId" value="">
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeFieldModal()">取消</button>
+                        <button type="submit" class="btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 黑白名单详情模态框 -->
+    <div class="modal" id="blacklistDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>黑白名单规则详情</h3>
+                <span class="close" onclick="closeBlacklistDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="blacklistDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeBlacklistDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 变量规则详情模态框 -->
+    <div class="modal" id="variableDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>变量规则详情</h3>
+                <span class="close" onclick="closeVariableDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="variableDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeVariableDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 字段规则详情模态框 -->
+    <div class="modal" id="fieldDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>字段规则详情</h3>
+                <span class="close" onclick="closeFieldDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="fieldDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeFieldDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 审计日志详情模态框 -->
+    <div class="modal" id="auditLogDetailModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>审计日志详情</h3>
+                <span class="close" onclick="closeAuditLogDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="auditLogDetailContent">
+                    <!-- 详情内容将动态填充 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeAuditLogDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知容器 -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page6.js"></script>
+</body>
+</html>
