@@ -20,7 +20,7 @@ for (let i = 1; i <= 186; i++) {
 window.externalData = externalData;
 
 let externalCurrentPage = 1;
-const externalPageSize = 5;
+const externalPageSize = 10;
 let filteredExternalData = [...window.externalData];
 
 document.addEventListener('DOMContentLoaded', function() { renderExternalTable(); });

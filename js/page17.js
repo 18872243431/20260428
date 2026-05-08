@@ -19,7 +19,7 @@ for (let i = 1; i <= 192; i++) {
 window.collectionData = collectionData;
 
 let collectionCurrentPage = 1;
-const collectionPageSize = 5;
+const collectionPageSize = 10;
 let filteredCollectionData = [...window.collectionData];
 
 document.addEventListener('DOMContentLoaded', function() { renderCollectionTable(); });

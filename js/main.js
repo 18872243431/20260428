@@ -38,7 +38,7 @@ for (let i = 1; i <= 152; i++) {
 window.assetData = assetData;
 
 let currentPage = 1;
-const pageSize = 5;
+const pageSize = 10;
 let filteredData = [...assetData];
 
 // 通知系统

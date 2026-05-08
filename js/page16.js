@@ -21,7 +21,7 @@ for (let i = 1; i <= 172; i++) {
 window.analysisData = analysisData;
 
 let analysisCurrentPage = 1;
-const analysisPageSize = 5;
+const analysisPageSize = 10;
 let filteredAnalysisData = [...window.analysisData];
 
 document.addEventListener('DOMContentLoaded', function() { renderAnalysisTable(); });

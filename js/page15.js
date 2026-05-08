@@ -20,7 +20,7 @@ for (let i = 1; i <= 186; i++) {
 window.reportData = reportData;
 
 let reportCurrentPage = 1;
-const reportPageSize = 5;
+const reportPageSize = 10;
 let filteredReportData = [...window.reportData];
 
 document.addEventListener('DOMContentLoaded', function() { renderReportTable(); });

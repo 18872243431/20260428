@@ -20,7 +20,7 @@ for (let i = 1; i <= 168; i++) {
 window.eventData = eventData;
 
 let eventCurrentPage = 1;
-const eventPageSize = 5;
+const eventPageSize = 10;
 let filteredEventData = [...window.eventData];
 
 document.addEventListener('DOMContentLoaded', function() { renderEventTable(); });

@@ -19,7 +19,7 @@ for (let i = 1; i <= 182; i++) {
 window.classificationData = classificationData;
 
 let classificationCurrentPage = 1;
-const classificationPageSize = 5;
+const classificationPageSize = 10;
 let filteredClassificationData = [...window.classificationData];
 
 document.addEventListener('DOMContentLoaded', function() {

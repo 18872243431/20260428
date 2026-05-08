@@ -21,7 +21,7 @@ for (let i = 1; i <= 178; i++) {
 window.strategyData = strategyData;
 
 let strategyCurrentPage = 1;
-const strategyPageSize = 5;
+const strategyPageSize = 10;
 let filteredStrategyData = [...window.strategyData];
 
 document.addEventListener('DOMContentLoaded', function() { renderStrategyTable(); });

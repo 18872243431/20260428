@@ -21,7 +21,7 @@ for (let i = 1; i <= 156; i++) {
 window.noticeData = noticeData;
 
 let noticeCurrentPage = 1;
-const noticePageSize = 5;
+const noticePageSize = 10;
 let filteredNoticeData = [...noticeData];
 
 // 更新统计数据

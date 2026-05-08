@@ -118,24 +118,24 @@ window.auditLogData = auditLogData;
 
 let currentAuditTab = 'blacklist';
 let currentPage = 1;
-const pageSize = 5;
+const pageSize = 10;
 let filteredAuditData = [...auditLogData];
 let auditCurrentPage = 1;
-const auditPageSize = 5;
+const auditPageSize = 10;
 
 // 黑白名单分页变量
 let blacklistCurrentPage = 1;
-const blacklistPageSize = 5;
+const blacklistPageSize = 10;
 let filteredBlacklistData = [...blacklistData];
 
 // 变量策略分页变量
 let variableCurrentPage = 1;
-const variablePageSize = 5;
+const variablePageSize = 10;
 let filteredVariableData = [...variableData];
 
 // 关注字段值提取分页变量
 let fieldCurrentPage = 1;
-const fieldPageSize = 5;
+const fieldPageSize = 10;
 let filteredFieldData = [...fieldData];
 
 function switchAuditTab(tabName) {

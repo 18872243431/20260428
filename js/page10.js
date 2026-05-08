@@ -187,7 +187,7 @@ function renderCommandTable(page) {
     if (!tbody) return;
 
     tbody.innerHTML = '';
-    const pageSize = 5;
+    const pageSize = 10;
     const start = (page - 1) * pageSize;
     const end = start + pageSize;
     const pageData = allCommandData.slice(start, end);
@@ -231,7 +231,7 @@ function updateCommandPagination() {
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const pageRange = document.getElementById('pageRange');
-    const pageSize = 5;
+    const pageSize = 10;
     const total = Math.ceil(allCommandData.length / pageSize);
 
     // 更新总条数显示
@@ -308,7 +308,7 @@ function loadCommandData(page) {
 // 跳转输入框功能
 function jumpToPage() {
     const jumpInput = document.getElementById('jumpToPage');
-    const pageSize = 5;
+    const pageSize = 10;
     const total = Math.ceil(allCommandData.length / pageSize);
     let page = parseInt(jumpInput.value);
 
@@ -375,7 +375,7 @@ function renderCommandTableFiltered() {
     if (!tbody) return;
 
     tbody.innerHTML = '';
-    const pageSize = 5;
+    const pageSize = 10;
     const start = (commandCurrentPage - 1) * pageSize;
     const end = start + pageSize;
     const pageData = filteredCommandData.slice(start, end);
@@ -470,7 +470,7 @@ function toggleSelectAllHistory() {
 
 // 翻页
 function changeCommandPage(direction) {
-    const pageSize = 5;
+    const pageSize = 10;
     const totalPages = Math.ceil(filteredCommandData.length / pageSize) || 1;
     if (direction === 'prev' && commandCurrentPage > 1) {
         commandCurrentPage--;

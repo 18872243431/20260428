@@ -23,7 +23,7 @@ for (let i = 1; i <= 185; i++) {
 window.traceData = traceData;
 
 let traceCurrentPage = 1;
-const tracePageSize = 5;
+const tracePageSize = 10;
 let filteredTraceData = [...traceData];
 
 // 更新统计数据

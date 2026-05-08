@@ -25,7 +25,7 @@ for (let i = 1; i <= 163; i++) {
 window.sensitiveFileData = sensitiveFileData;
 
 let currentPage = 1;
-const pageSize = 5;
+const pageSize = 10;
 let filteredSensitiveData = [...sensitiveFileData];
 let currentDecisionTab = 'sensitive';
 
@@ -605,7 +605,7 @@ let senderCurrentPage = 1;
 let receiverCurrentPage = 1;
 let rulesCurrentPage = 1;
 let recordsCurrentPage = 1;
-const subPageSize = 5;
+const subPageSize = 10;
 let filteredSenderData = [...senderData];
 let filteredReceiverData = [...receiverData];
 let filteredRulesData = [...rulesData];

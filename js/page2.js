@@ -23,7 +23,7 @@ for (let i = 1; i <= 168; i++) {
 window.patrolData = patrolData;
 
 let patrolCurrentPage = 1;
-const patrolPageSize = 5;
+const patrolPageSize = 10;
 let filteredPatrolData = [...window.patrolData];
 
 // 更新统计数据

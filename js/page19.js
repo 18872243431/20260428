@@ -20,7 +20,7 @@ for (let i = 1; i <= 178; i++) {
 window.internalData = internalData;
 
 let internalCurrentPage = 1;
-const internalPageSize = 5;
+const internalPageSize = 10;
 let filteredInternalData = [...window.internalData];
 
 document.addEventListener('DOMContentLoaded', function() { renderInternalTable(); });

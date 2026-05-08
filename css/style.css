@@ -455,6 +455,8 @@ body {
 .table-container {
     padding: 0 30px 20px;
     overflow-x: auto;
+    max-height: calc(100vh - 372px);
+    overflow-y: auto;
 }
 
 .data-table {

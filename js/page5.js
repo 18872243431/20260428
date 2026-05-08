@@ -17,7 +17,7 @@ for (let i = 1; i <= 172; i++) {
 window.strategyData = strategyData;
 
 let currentPage = 1;
-const pageSize = 5;
+const pageSize = 10;
 let filteredStrategyData = [...strategyData];
 
 // 更新统计数据
@@ -442,7 +442,7 @@ for (let i = 1; i <= 158; i++) {
 }
 
 let identityCurrentPage = 1;
-const identityPageSize = 5;
+const identityPageSize = 10;
 let filteredIdentityData = [...identityData];
 
 function updateIdentityStats() {
@@ -781,7 +781,7 @@ for (let i = 1; i <= 165; i++) {
 }
 
 let filetypeCurrentPage = 1;
-const filetypePageSize = 5;
+const filetypePageSize = 10;
 let filteredFiletypeData = [...filetypeData];
 
 function updateFiletypeStats() {
@@ -1117,7 +1117,7 @@ for (let i = 1; i <= 171; i++) {
 }
 
 let exceptionCurrentPage = 1;
-const exceptionPageSize = 5;
+const exceptionPageSize = 10;
 let filteredExceptionData = [...exceptionData];
 
 function updateExceptionStats() {
@@ -1453,7 +1453,7 @@ for (let i = 1; i <= 183; i++) {
 }
 
 let compositeCurrentPage = 1;
-const compositePageSize = 5;
+const compositePageSize = 10;
 let filteredCompositeData = [...compositeData];
 
 function updateCompositeStats() {
@@ -1905,7 +1905,7 @@ for (let i = 1; i <= 176; i++) {
 }
 
 let blacklistCurrentPage = 1;
-const blacklistPageSize = 5;
+const blacklistPageSize = 10;
 let filteredBlacklistData = [...blacklistData];
 
 function updateBlacklistStats() {
@@ -2242,7 +2242,7 @@ for (let i = 1; i <= 169; i++) {
 }
 
 let variableCurrentPage = 1;
-const variablePageSize = 5;
+const variablePageSize = 10;
 let filteredVariableData = [...variableData];
 
 function updateVariableStats() {

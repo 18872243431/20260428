@@ -19,7 +19,7 @@ for (let i = 1; i <= 176; i++) {
 window.assetData = assetData;
 
 let assetCurrentPage = 1;
-const assetPageSize = 5;
+const assetPageSize = 10;
 let filteredAssetData = [...window.assetData];
 
 function updateAssetStats() {
