@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据安全信息通报 - 数据安全风险监测追溯与综合管理平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>数据安全风险监测追溯与综合管理平台</h2>
+            </div>
+            <nav class="menu">
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="index.html" class="menu-item">行业数据资产备案管理</a>
+                        <a href="page2.html" class="menu-item">数据安全监测巡查</a>
+                        <a href="page3.html" class="menu-item">数据安全追踪溯源</a>
+                        <a href="page4.html" class="menu-item">信息通报</a>
+                        <a href="page5.html" class="menu-item">策略管理</a>
+                        <a href="page6.html" class="menu-item">全局研判</a>
+                        <a href="page7.html" class="menu-item">监管决策</a>
+                        <a href="page8.html" class="menu-item">数据安全态势感知</a>
+                        <a href="page9.html" class="menu-item">指令管理</a>
+                        <a href="page10.html" class="menu-item">接口管理</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>国家级平台属地化支撑</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page11.html" class="menu-item">属地数据资产管理</a>
+                        <a href="page12.html" class="menu-item">属地数据分级分类</a>
+                        <a href="page20.html" class="menu-item">数据安全风险监测</a>
+                        <a href="page21.html" class="menu-item">数据安全风险预警</a>
+                        <a href="page22.html" class="menu-item">溯源定位管理</a>
+                        <a href="page23.html" class="menu-item active">数据安全信息通报</a>
+                        <a href="page24.html" class="menu-item">指令管理</a>
+                        <a href="page25.html" class="menu-item">接口管理</a>
+                        <a href="page26.html" class="menu-item">资产脆弱性管理</a>
+                        <a href="page13.html" class="menu-item">数据安全事件核查取证</a>
+                        <a href="page14.html" class="menu-item">数据安全策略管理</a>
+                        <a href="page15.html" class="menu-item">统计分析</a>
+                        <a href="page16.html" class="menu-item">数据资产分析与服务</a>
+                        <a href="page17.html" class="menu-item">基础数据采集</a>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-group-title expanded" onclick="toggleMenuGroup(this)">
+                        <span>企业级平台</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="menu-group-items expanded">
+                        <a href="page27.html" class="menu-item">数据资产识别</a>
+                        <a href="page28.html" class="menu-item">数据安全监测</a>
+                        <a href="page29.html" class="menu-item">溯源定位</a>
+                        <a href="page30.html" class="menu-item">取证分析</a>
+                        <a href="page31.html" class="menu-item">系统管理</a>
+                        <a href="page18.html" class="menu-item">企业外部数据安全管理</a>
+                        <a href="page19.html" class="menu-item">企业内部数据安全管理系统</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h1>数据安全信息通报</h1>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <button class="btn-logout">退出</button>
+                </div>
+            </header>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">📢</div>
+                    <div class="stat-info">
+                        <div class="stat-value">212</div>
+                        <div class="stat-label">通报总数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📥</div>
+                    <div class="stat-info">
+                        <div class="stat-value">178</div>
+                        <div class="stat-label">已接收通报</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📤</div>
+                    <div class="stat-info">
+                        <div class="stat-value">34</div>
+                        <div class="stat-label">已发送通报</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value">200</div>
+                        <div class="stat-label">已处理通报</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索通报标题、来源..." onkeyup="searchNotice()">
+                    <button class="btn-search" onclick="searchNotice()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 11L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        搜索
+                    </button>
+                </div>
+                <div class="filter-box">
+                    <select id="typeFilter" onchange="filterNotice()">
+                        <option value="">全部类型</option>
+                        <option value="风险提示">风险提示</option>
+                        <option value="事件通报">事件通报</option>
+                        <option value="政策通知">政策通知</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <select id="statusFilter" onchange="filterNotice()">
+                        <option value="">全部状态</option>
+                        <option value="未读">未读</option>
+                        <option value="已读">已读</option>
+                        <option value="已处理">已处理</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="showNoticeModal('add')">发布通报</button>
+                    <button class="btn-secondary" onclick="exportNotice()">导出</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="noticeTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllNotice" onclick="toggleSelectAllNotice()"></th>
+                            <th>通报编号</th>
+                            <th>通报标题</th>
+                            <th>通报类型</th>
+                            <th>通报来源</th>
+                            <th>发布时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noticeTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevNoticeBtn" onclick="changeNoticePage('prev')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L5 7L9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="page-numbers" id="noticePageNumbers"></div>
+                <div class="page-info">
+                    <span id="noticePageRange">显示 1-5 条</span>，共 <span id="noticeTotalPagesDisplay">0</span> 条
+                    <span class="page-jumper">
+                        跳至
+                        <input type="number" id="noticeJumpToPage" min="1" style="width: 40px; margin: 0 4px;" onkeypress="if(event.key === 'Enter') jumpToNoticePage()">
+                        <span>页</span>
+                    </span>
+                </div>
+                <button class="page-btn" id="nextNoticeBtn" onclick="changeNoticePage('next')">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <div class="modal" id="noticeDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>通报详情</h3>
+                <span class="close" onclick="closeNoticeDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="noticeDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeNoticeDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="noticeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="noticeModalTitle">发布通报</h3>
+                <span class="close" onclick="closeNoticeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="noticeForm">
+                    <div class="form-group">
+                        <label>通报标题 *</label>
+                        <input type="text" id="noticeTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>通报类型 *</label>
+                        <select id="noticeType" required>
+                            <option value="">请选择</option>
+                            <option value="风险提示">风险提示</option>
+                            <option value="事件通报">事件通报</option>
+                            <option value="政策通知">政策通知</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>通报来源 *</label>
+                        <input type="text" id="noticeSource" required>
+                    </div>
+                    <div class="form-group">
+                        <label>通报内容</label>
+                        <textarea id="noticeContent" rows="5"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeNoticeModal()">取消</button>
+                <button class="btn-primary" onclick="saveNotice()">发布</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/excelExport.js"></script>
+    <script src="js/notification.js"></script>
+    <script src="js/page23.js"></script>
+</body>
+</html>
